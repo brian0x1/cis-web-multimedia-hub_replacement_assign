@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Custom Ad Blocker &amp; Replacer</title>
+  <link rel="stylesheet" href="popup.css">
+  <script src="popup.js" defer></script>
+</head>
+<body>
+  <main class="container">
+    <header class="header">
+      <h1 class="title">Custom Ad Replacer</h1>
+      <p class="subtitle">Choose what appears in detected ad spaces.</p>
+    </header>
+
+    <form id="settingsForm" class="form">
+      <fieldset class="field-group">
+        <legend class="label">Replacement type</legend>
+        <div class="mode-switch">
+          <label class="mode-option">
+            <input type="radio" name="mode" value="text" checked>
+            <span>Text</span>
+          </label>
+          <label class="mode-option">
+            <input type="radio" name="mode" value="image">
+            <span>Image</span>
+          </label>
+        </div>
+      </fieldset>
+
+      <div class="field-group">
+        <label id="textInputLabel" class="label" for="replacementText">Replacement Message</label>
+        <textarea id="replacementText" class="input" rows="3" maxlength="300" placeholder="Take a breath. Keep creating."></textarea>
+      </div>
+
+      <div id="imageUrlGroup" class="field-group hidden">
+        <label class="label" for="replacementImageUrl">Image URL or bundled path</label>
+        <input id="replacementImageUrl" class="input" type="text" maxlength="2000" placeholder="assets/banner.png" spellcheck="false" aria-describedby="imageHint">
+        <p id="imageHint" class="hint">Try <code>assets/banner.png</code> for the included image, or enter an HTTPS image URL.</p>
+      </div>
+
+      <div class="field-group">
+        <label class="label" for="replacementLinkUrl">Click-through URL (optional)</label>
+        <input id="replacementLinkUrl" class="input" type="text" inputmode="url" maxlength="2000" placeholder="https://example.com" spellcheck="false" aria-describedby="linkHint">
+        <p id="linkHint" class="hint">Use an HTTP or HTTPS address, or leave this empty.</p>
+      </div>
+
+      <div id="statusBanner" class="status hidden" role="status" aria-live="polite" aria-atomic="true"></div>
+
+      <div class="actions">
+        <button id="resetBtn" class="btn btn-secondary" type="button">Reset</button>
+        <button class="btn btn-primary" type="submit">Save Settings</button>
+      </div>
+      <p class="hint">Saving updates detected ad spaces in open pages.</p>
+    </form>
+  </main>
+</body>
+</html>

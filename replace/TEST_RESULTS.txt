@@ -1,0 +1,49 @@
+CUSTOM AD REPLACER — CHECK RESULTS
+Checked: 2026-12-14
+
+STATIC AND SIMULATED CHECKS
+The JavaScript logic was executed in Node.js with a small simulated DOM and
+simulated Chrome storage. These are not browser integration tests.
+
+PASS: Manifest JSON, all declared resources, and 18 unique static block rules checked structurally
+PASS: All three JavaScript files pass node --check
+PASS: Popup element IDs, unique HTML IDs, and local HTML script/style references verified
+PASS: Popup initialization loads default fields (simulated DOM and storage)
+PASS: Popup saves custom text and normalizes an allowed click-through URL
+PASS: Popup rejects an unsafe link without changing stored settings
+PASS: Image mode shows image controls and requires an image path
+PASS: Popup accepts bundled paths, same-extension URLs, and HTTPS images
+PASS: Popup rejects unsafe image schemes, plain traversal, and another extension ID
+PASS: Popup Reset restores all four default settings
+PASS: Content-side click-through URL validation permits only HTTP(S)
+PASS: Content-side image validation handles allowed and rejected URLs consistently
+PASS: Iframe detection checks hostnames rather than matching ad-domain text in arbitrary URLs
+
+BROWSER CHECKS — USER-ASSISTED EVIDENCE
+The user loaded and tested the extension in Chrome on Windows. These browser
+observations are supported by screenshots supplied during the walkthrough.
+
+1. Installation: the extension card shows the extension loaded and enabled.
+   Evidence: ../evidence/01_extension_installed.webp
+2. Text and dynamic content: the message "Take a break" appears in the two
+   initial spaces and a third space added by the dynamic test button.
+   Evidence: ../evidence/02_custom_text_and_dynamic_slot.webp
+3. Image replacement: the user reported that the bundled-image test worked.
+   An image-mode screenshot was not provided and is not fabricated here.
+4. Native Chrome rule inspection: getEnabledRulesets returned ruleset_1;
+   testMatchOutcome returned ruleId 2 in ruleset_1 for the Google ad-script
+   URL with resource type xmlhttprequest.
+   Evidence: ../evidence/03_enabled_rules_and_match.webp
+5. Actual request: a regular-Chrome screenshot showed the matching fetch
+   request blocked with 0 kB transferred. The follow-up comparison screenshot
+   retains that blocked row and includes a later 307 redirect and 200 response
+   after instructions to switch only the custom extension off. The screenshot
+   itself does not record toggle state, and the redirected 200 does not show
+   that the original advertising server directly returned 200.
+   Evidence: ../evidence/04_network_request_comparison.webp
+
+VALIDATION SCOPE
+The screenshots demonstrate the listed examples. Network matching was checked
+for one configured domain, rather than every domain or website. The automated
+checks above used simulated DOM/storage and are labeled accordingly. The native
+Chrome inspection and browser screenshots are separate user-assisted checks.

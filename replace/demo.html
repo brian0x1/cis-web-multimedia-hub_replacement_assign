@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ad Replacer Practice Page</title>
+  <link rel="stylesheet" href="demo.css">
+  <script src="demo.js" defer></script>
+</head>
+<body>
+  <main class="page">
+    <header class="masthead">
+      <p class="eyebrow">EXTENSION PRACTICE PAGE</p>
+      <h1>Make space for something better.</h1>
+      <p class="intro">Use the extension popup to replace the three sample ad spaces below with your own text or the included image.</p>
+    </header>
+
+    <section class="instructions" aria-labelledby="testHeading">
+      <h2 id="testHeading">Try it</h2>
+      <ol>
+        <li>Load the extension, then enable <strong>Allow access to file URLs</strong> in its Details if you opened this page from a file.</li>
+        <li>Reload this page. The orange sample ads should become replacement cards.</li>
+        <li>Open the extension popup, enter a message, and select <strong>Save Settings</strong>.</li>
+        <li>Switch to Image, enter <code>assets/banner.png</code>, and save again.</li>
+      </ol>
+      <p>This practice page uses local sample spaces. The network rules are a separate part of the extension; the README explains how to check them.</p>
+    </section>
+
+    <div class="layout">
+      <article class="story" id="regularContent">
+        <p class="eyebrow">REGULAR PAGE CONTENT</p>
+        <h2>Your work belongs in the spotlight.</h2>
+        <p>This article should stay visible while the extension replaces the marked sample ads. The extension looks for particular ad labels and containers.</p>
+        <p>Compare the sample spaces before and after loading the extension. A different replacement message should appear immediately after saving in the popup.</p>
+        <p class="loading" id="normalLoading">This ordinary element uses the class “loading” and should remain untouched.</p>
+      </article>
+
+      <aside class="sample">
+        <h2>Sample 1 · Sidebar</h2>
+        <div id="sidebarSample" class="ad-banner sample-ad" style="width:300px;height:250px;">SAMPLE ADVERTISEMENT</div>
+      </aside>
+    </div>
+
+    <section class="sample">
+      <h2>Sample 2 · Banner</h2>
+      <div id="bannerSample" data-ad-slot="practice-banner" class="sample-ad" style="width:728px;height:90px;max-width:100%;">SAMPLE ADVERTISEMENT</div>
+    </section>
+
+    <section class="sample">
+      <h2>Sample 3 · Added after page load</h2>
+      <button id="addSample" type="button">Add dynamic sample ad</button>
+      <div id="dynamicSamples" class="dynamic-samples"></div>
+    </section>
+  </main>
+</body>
+</html>

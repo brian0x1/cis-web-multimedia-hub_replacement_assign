@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ad Replacer — Network Test</title>
+  <style>
+    :root { font: 16px/1.65 system-ui, -apple-system, "Segoe UI", sans-serif; color: #19372b; background: #f3f6f1; }
+    * { box-sizing: border-box; }
+    body { max-width: 920px; margin: 0 auto; padding: 46px 24px 70px; }
+    .eyebrow { font-size: 12px; font-weight: 700; letter-spacing: .12em; color: #52745c; }
+    h1 { font-size: clamp(30px, 5vw, 45px); line-height: 1.15; letter-spacing: -.035em; margin: 10px 0 22px; }
+    h2 { font-size: 20px; }
+    .panel { background: #fff; border: 1px solid #d7e1d3; border-radius: 14px; padding: 24px; margin: 24px 0; }
+    li { margin: 9px 0; }
+    button { font: inherit; font-weight: 650; background: #245e45; border: 0; border-radius: 8px; padding: 12px 20px; color: #fff; cursor: pointer; }
+    button:disabled { opacity: .6; cursor: wait; }
+    button:focus-visible { outline: 3px solid #9abb92; outline-offset: 4px; }
+    #result { background: #edf3e8; border-radius: 8px; padding: 16px; margin: 18px 0 0; }
+    .small { color: #506458; font-size: 14px; }
+    code { font-family: ui-monospace, monospace; background: #e7eee2; border-radius: 4px; padding: 2px 5px; overflow-wrap: anywhere; }
+    a { color: #245e45; }
+  </style>
+</head>
+<body>
+  <p class="eyebrow">CUSTOM AD REPLACER · NETWORK CHECK</p>
+  <h1>Check one matching request.</h1>
+  <p>This page requests a URL on <code>googlesyndication.com</code>, one of the domains in your extension’s blocking rules.</p>
+
+  <section class="panel" aria-labelledby="stepsHeading">
+    <h2 id="stepsHeading">First test: extension enabled</h2>
+    <ol>
+      <li>Keep <strong>Custom Ad Blocker &amp; Replacer</strong> switched on.</li>
+      <li>Press <strong>F12</strong> or <strong>Ctrl + Shift + I</strong> in Chrome, then select <strong>Network</strong>.</li>
+      <li>Choose <strong>All</strong> or <strong>Fetch/XHR</strong>. You can filter the list by <code>adsbygoogle</code>.</li>
+      <li>Click <strong>Run network test</strong> below.</li>
+      <li>Inspect the matching request’s status and failure reason. A client-blocked request commonly shows <code>ERR_BLOCKED_BY_CLIENT</code> or <code>(blocked:other)</code>.</li>
+    </ol>
+    <button id="runTest" type="button">Run network test</button>
+    <p id="result" role="status" aria-live="polite">Ready. Open the Network panel before running the test.</p>
+    <p class="small">Test URL: <code id="testUrl"></code></p>
+  </section>
+
+  <section class="panel" aria-labelledby="compareHeading">
+    <h2 id="compareHeading">Then compare with the extension disabled</h2>
+    <ol>
+      <li>In another tab, open <code>chrome://extensions</code> and switch off <strong>Custom Ad Blocker &amp; Replacer</strong>.</li>
+      <li>Return here, clear the Network log, and click <strong>Run network test</strong> again.</li>
+      <li>Compare the request with your enabled test, then switch the extension <strong>back on</strong>.</li>
+    </ol>
+    <p class="small">If the request is still client-blocked while this extension is off, another blocker may be affecting the test. A DNS, connection, CORS, or server error also needs separate diagnosis. The on/off comparison identifies whether this extension changes the outcome.</p>
+  </section>
+
+  <p class="small">The fetched response is not executed. This page does not send cookies or a referrer with the test request. A failed fetch alone cannot identify which extension or browser feature blocked it; use the Network panel and comparison above.</p>
+  <p class="small"><a href="https://developer.chrome.com/docs/devtools/network/reference" target="_blank" rel="noopener noreferrer">Chrome Network panel reference</a></p>
+
+  <script>
+    "use strict";
+    const testUrl = "https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js";
+    const button = document.getElementById("runTest");
+    const result = document.getElementById("result");
+    document.getElementById("testUrl").textContent = testUrl;
+
+    button.addEventListener("click", async () => {
+      button.disabled = true;
+      result.textContent = "Requesting the test URL. Check the Network panel…";
+      const controller = new AbortController();
+      const timeoutId = setTimeout(() => controller.abort(), 12000);
+      try {
+        const url = new URL(testUrl);
+        url.searchParams.set("assignment_probe", Date.now().toString());
+        await fetch(url.href, {
+          mode: "no-cors",
+          credentials: "omit",
+          referrerPolicy: "no-referrer",
+          cache: "no-store",
+          signal: controller.signal
+        });
+        result.textContent = "Request completed. Inspect the Network row and compare with the extension’s other state.";
+      } catch (error) {
+        result.textContent = error.name === "AbortError"
+          ? "The request timed out. Inspect the Network panel for its actual status."
+          : "The request failed. Check the Network row for the blocking or failure reason, then compare with the extension’s other state.";
+      } finally {
+        clearTimeout(timeoutId);
+        button.disabled = false;
+      }
+    });
+  </script>
+</body>
+</html>
